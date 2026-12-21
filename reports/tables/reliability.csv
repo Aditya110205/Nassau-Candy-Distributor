@@ -1,0 +1,7 @@
+test,value,low_5pct,high_95pct,n,reading,p_value
+Split-half agreement of route ranking: average lead time,0.4278384529782508,0.29464074709357724,0.5715233709892689,54,"1 = ranking stable, 0 = ranking is noise",
+Split-half agreement of route ranking: fair measure (ship mode and order year removed),0.3198761196874404,0.18526396035829995,0.45526586620926235,54,"1 = ranking stable, 0 = ranking is noise",
+Is a route slow in Standard Class also slow in First/Second Class?,-0.016123499142367066,,,54,"positive = effect carries across ship modes, near 0 = it does not",0.9078759344773752
+Top 10 overlap: average lead time vs fair measure,4.0,,,10,"routes in both lists, out of 10",
+Bottom 10 overlap: average lead time vs fair measure,7.0,,,10,"routes in both lists, out of 10",
+Spearman correlation of the two rankings,0.6557270821421763,,,54,1 = same order,
