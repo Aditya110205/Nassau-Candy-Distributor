@@ -153,3 +153,120 @@ Lead-time figures use the inferred adjusted lead time (see `src/routes.py`).
   
 Signed off by:Aditya_Chaudhari  Date:19/12/2026
 
+
+
+# Day 3: Efficiency Benchmarking
+
+**Project:** Factory-to-Customer Shipping Route Efficiency Analysis, Nassau Candy Distributor
+**Date:** 21 Dec 2026
+**Scope today:** Route Definition & Aggregation (completed), Efficiency Benchmarking (rank routes, top 10 and bottom 10, compare ship modes).
+
+## 1. What was done
+
+| Date | Task | Output | Status | Signature |
+|---|---|---|---|---|
+| 21 Dec 2026 | Ranked every route from fastest to slowest (state and region level) | `reports/tables/benchmark_*.csv` | Done | |
+| 21 Dec 2026 | Identified top 10 and bottom 10 routes | `top10_*.csv`, `bottom10_*.csv` | Done | |
+| 21 Dec 2026 | Tested which rankings are statistically real | `benchmark_state_routes.csv` (verdict column) | Done | |
+| 21 Dec 2026 | Tested how stable the rankings are | `reliability.csv` | Done | |
+| 21 Dec 2026 | Compared performance across ship modes (overall, by region, by factory, within mode) | `mode_*.csv`, `routes_within_mode.csv` | Done | |
+| 21 Dec 2026 | Drew four charts for the paper | `reports/figures/*.png` | Done | |
+| 21 Dec 2026 | Verified statistics against an independent calculation | Section 6 | Done | |
+
+Signed off by: ______________________  Date: ______________
+
+## 2. How routes are ranked
+
+- **Route** = Factory → Customer State (177 routes), also Factory → Customer Region (20). US customers only.
+- **Ranked** = at least 30 shipments: 54 state routes and 14 region routes. Smaller routes are listed but not ranked.
+- **Brief's ranking** = average lead time (adjusted), fastest to slowest. Efficiency score is 100 for the fastest route and 0 for the slowest.
+- **Fair ranking** (added) = average lead time minus what the route's own mix of ship modes and order years would predict (`fair_excess_days`). Without it, a route looks fast just because it ships more Same Day, or slow because it has more orders from source year 2024.
+- **Verdict** = a route is called faster or slower than expected only if the difference is statistically reliable (q < 0.05, with a false-discovery adjustment across all routes) **and** at least 0.25 days. Both thresholds are adjustable.
+
+## 3. Results
+
+### Top 10 and bottom 10 (by average lead time, as the brief asks)
+
+| Fastest | Avg days | Slowest | Avg days |
+|---|---|---|---|
+| Wicked Choccy's → Ohio | 3.80 | Wicked Choccy's → Indiana | 5.04 |
+| Lot's O' Nuts → Ohio | 3.82 | Lot's O' Nuts → Minnesota | 5.00 |
+| Wicked Choccy's → Connecticut | 3.87 | Wicked Choccy's → Minnesota | 4.91 |
+| Lot's O' Nuts → Massachusetts | 3.91 | Wicked Choccy's → Tennessee | 4.91 |
+| Wicked Choccy's → Colorado | 3.91 | Lot's O' Nuts → New Jersey | 4.89 |
+| Secret Factory → California | 3.97 | Lot's O' Nuts → Oklahoma | 4.78 |
+| Lot's O' Nuts → Connecticut | 4.00 | Lot's O' Nuts → Tennessee | 4.76 |
+| Lot's O' Nuts → Virginia | 4.02 | Lot's O' Nuts → Alabama | 4.74 |
+| Lot's O' Nuts → California | 4.11 | Wicked Choccy's → Oregon | 4.72 |
+| Lot's O' Nuts → Colorado | 4.12 | Wicked Choccy's → Delaware | 4.71 |
+
+The gap between the fastest and slowest ranked route is 1.24 days.
+
+### Which of these are real?
+
+Of the 54 ranked state routes: **49 are not distinguishable from expected**, 2 are faster, 2 are slower and 1 is statistically detectable but too small to matter.
+
+| Route | Shipments | Difference from expected | Share of US sales |
+|---|---|---|---|
+| Wicked Choccy's → Colorado | 49 | 0.31 days faster | 0.65% |
+| Lot's O' Nuts → Pennsylvania | 270 | 0.27 days faster | 3.13% |
+| Lot's O' Nuts → Oklahoma | 34 | 0.47 days slower | 0.41% |
+| Wicked Choccy's → Minnesota | 36 | 0.59 days slower | 0.43% |
+
+- No factory-to-region route (0 of 14) and no factory differs reliably.
+- At customer-state level, Utah (+0.40 days) and Oklahoma (+0.37 days) are slower than expected. Each is about 0.6% of US sales.
+- Only 3 of the 20 routes in the two lists are statistically confirmed: Wicked Choccy's → Colorado as faster, and Wicked Choccy's → Minnesota and Lot's O' Nuts → Oklahoma as slower. The other 17 are within normal variation.
+
+### How stable are the rankings?
+
+| Test | Result | Reading |
+|---|---|---|
+| Split orders randomly in half; do both halves rank routes the same way? | correlation 0.43 on average lead time, 0.32 on the fair measure | Only moderate: rankings are partly noise |
+| Is a route slow in Standard Class also slow in First/Second Class? | correlation -0.02 | The slowness does not carry across ship modes |
+| Top 10 lists: raw vs fair ranking | 4 of 10 routes in common (fastest), 7 of 10 (slowest) | Much of the "fastest" list is a ship-mix effect |
+
+### Do routes differ at all within a ship mode?
+
+Yes, slightly. Within First Class, Second Class and Standard Class, between 2% and 5% of lead-time variation sits between routes, versus 1% to 3% expected by chance (all p < 0.01). Same Day shows no route effect (p = 0.28). So route matters a little; it is not zero.
+
+### Ship modes (US customers, adjusted lead time)
+
+| Ship mode | Shipments | Share of sales | Average days | Over 5 days |
+|---|---|---|---|---|
+| Same Day | 440 | 5% | 0.38 | 0% |
+| First Class | 1,302 | 15% | 2.55 | 0% |
+| Second Class | 1,621 | 20% | 3.57 | 7.5% |
+| Standard Class | 5,026 | 60% | 5.33 | 39% |
+
+Within each mode the four regions are nearly identical (for example, Standard Class: 5.29 to 5.37 days).
+
+## 4. What this means for the business
+
+1. **Biggest lever: ship-mode mix.** 60% of sales ship Standard Class at 5.3 days, and 39% of those take more than 5 days. Ship mode explains about 63% of lead-time variation; routes explain a few percent at most. Shipping cost is not in the data, so the price of moving orders to a faster mode cannot be calculated. That is the main limit on this recommendation.
+2. **Do not reroute on the rankings.** Most of the top and bottom lists are within normal variation, and rankings are only moderately stable.
+3. **Investigate, don't conclude, on four routes.** Lot's O' Nuts → Oklahoma and Wicked Choccy's → Minnesota (and customer states Utah and Oklahoma) are slower than expected. Together they carry under 1% of US sales, so the money at stake is small.
+4. **Learn from two routes.** Lot's O' Nuts → Pennsylvania (3% of sales, large volume) and Wicked Choccy's → Colorado are faster than their mix predicts. A useful question for operations is what they do differently.
+
+## 5. Caveats to state in the paper
+
+- Lead times are the **inferred adjusted** values (see Day 2). Unconfirmed with the data owner.
+- The 0.9-day slowdown in source-year 2024 orders is controlled for in the fair measure, whatever its cause.
+- Tests treat each order line as independent. Repeat customers could make intervals slightly too narrow.
+- Statistical significance is not business significance; the 0.25-day minimum is a judgement call and can be changed.
+- Canada is excluded from all route results.
+
+## 6. Verification
+
+- p-values and false-discovery adjustments were recomputed independently with SciPy: maximum difference about 1e-15.
+- Ranks are unique and complete (1 to 54). Top 10 and bottom 10 do not overlap.
+- Shipments across ship modes (8,389) equal the number of unique US orders; sales shares sum to 100%.
+- All four charts were inspected for layout and colour. Blue and red pass colour-blind separation checks.
+
+## 7. Next (Day 4)
+
+1. Geographic bottleneck analysis (high volume and poor performance) and the US map.
+2. Streamlit dashboard skeleton: filters (date, region/state, ship mode, threshold slider) and the four modules.
+3. Update everything if Unified Mentor replies about the dates.
+
+Signed off by:Aditya_Chaudhari  Date:21/12/2026
+
