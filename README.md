@@ -270,3 +270,76 @@ Within each mode the four regions are nearly identical (for example, Standard Cl
 
 Signed off by:Aditya_Chaudhari  Date:21/12/2026
 
+
+# Day 4: Bottlenecks, Ship Modes and KPIs
+
+**Project:** Factory-to-Customer Shipping Route Efficiency Analysis, Nassau Candy Distributor
+**Date:** 22 Dec 2026
+**Scope today:** Geographic Bottleneck Analysis, Ship Mode Performance Analysis (cost-time, descriptive), KPI table.
+
+## 1. What was done
+
+| Date | Task | Output | Status | Signature |
+|---|---|---|---|---|
+| 22 Dec 2026 | Bottleneck analysis by state and region, with congestion tests | `bottleneck_*.csv`, `congestion_tests.csv`, `robustness_excluding_jan_feb.csv`, fig5 to fig7 | Done | |
+| 22 Dec 2026 | Ship mode performance, Standard vs Expedited, mode choice | `mode_economics.csv`, `mode_share_by_group.csv`, `mode_tests.csv`, fig8 | Done | |
+| 22 Dec 2026 | Cost-time trade-off and mix-shift scenarios (hypothetical fees) | `cost_time_tradeoff.csv`, `mix_shift_scenarios.csv`, fig9 | Done | |
+| 22 Dec 2026 | KPI table and definitions | `kpi_overall.csv`, `kpi_routes.csv`, `docs/KPI_definitions.md` | Done | |
+| 22 Dec 2026 | Verified key numbers by independent recalculation | Section 5 | Done | |
+
+Signed off by: ______________________  Date: ______________
+
+Run: `python src/bottlenecks.py`, `python src/shipmodes.py`, `python src/kpis.py` (from the project root; needs `data/clean/orders_clean.csv`).
+
+## 2. Geographic bottlenecks
+
+A **bottleneck** = a state with high volume (top quarter, 209+ shipments) that is reliably at least 0.25 days slower than its own ship-mode and order-year mix predicts (q < 0.05).
+
+- **No state is a bottleneck.** Of 37 ranked states: 33 as expected, 1 faster than expected (Pennsylvania, -0.20 days), 2 slower but low volume (Oklahoma +0.37 days on 56 shipments, Utah +0.40 on 44), 1 on watch (New York, +0.09 on 942 shipments: statistically detectable, operationally small).
+- **No regional bottleneck.** Average lead time: Interior 4.39, Gulf 4.30, Pacific 4.26, Atlantic 4.23 days. All four are indistinguishable from expected; delay rates are 23.8% to 25.9%.
+- **Delays follow volume.** California has 20.1% of shipments and 19.5% of delayed ones; New York 11.2% and 12.2%.
+- **Size of the prize:** adding up every state that is slower than expected gives 414 shipment-days, 0.97% of all 42,863. This is an upper bound because it includes noise.
+- **Congestion tests found nothing:** monthly volume vs lead time, Spearman +0.18 (p = 0.41, 24 months); busiest quarter of months vs the rest, +0.03 days (95% interval -0.01 to +0.07); factory-month p = 0.59; within-state p = 0.53.
+- **Robustness:** dropping January and February orders keeps every state's direction. Utah and Oklahoma stay slower; Illinois moves to "detectable but small".
+
+## 3. Ship modes (8,389 US orders)
+
+| Mode | Orders | Share | Avg days | Median | P90 | Over 5 days | Gross profit per order |
+|---|---|---|---|---|---|---|---|
+| Same Day | 440 | 5.2% | 0.38 | 0 | 1 | 0.0% | $10.60 |
+| First Class | 1,302 | 15.5% | 2.55 | 3 | 4 | 0.0% | $10.70 |
+| Second Class | 1,621 | 19.3% | 3.54 | 3 | 5 | 6.6% | $11.11 |
+| Standard | 5,026 | 59.9% | 5.33 | 5 | 7 | 39.2% | $10.92 |
+| **Expedited (3 above)** | 3,363 | 40.1% | 2.75 | 3 | 5 | 3.2% | $10.89 |
+
+- Standard vs Expedited: 5.33 vs 2.75 days. Gross margin is about 66% in every mode.
+- Bigger or more profitable orders do not choose faster modes (Kruskal-Wallis p = 0.24 for sales, 0.28 for gross profit).
+- Standard share is similar across regions (58.7% to 61.9%); by factory it ranges from 52.6% (Secret Factory) to 69.7% (Sugar Shack).
+
+## 4. Cost-time trade-off (descriptive)
+
+**The data contains no shipping cost or fee.** Fees below are hypothetical ($0.50, $1, $2 per order, in `cost_time_tradeoff.csv`); replace them with real carrier rates.
+
+| Move from Standard to | Days saved per order (95% interval) | Over-5-day rate drops by | Cost per day saved at a $1 fee |
+|---|---|---|---|
+| Second Class | 1.78 (± 0.07) | 32.6 points | $0.56 |
+| First Class | 2.77 (± 0.06) | 39.2 points | $0.36 |
+| Same Day | 4.95 (± 0.06) | 39.2 points | $0.20 |
+
+A $1 fee is 9.2% of average gross profit per order ($10.89). Scenario: moving 20% of Standard orders (about 1,005) to Second Class lowers average lead time from 4.29 to 4.08 days and orders over 5 days from 24.7% to 20.8% (328 fewer late orders, about 16%); to First Class, 20.1% and 394 fewer. Extra cost at $1 per moved order: about $1,005. Whether that pays depends on what a late order costs Nassau, which is not in the data.
+
+## 5. Verification
+
+Independently recomputed from `orders_clean.csv`: 9,994 US lines and 8,389 orders; mode order counts and averages; the 20% to Second Class scenario (4.078 days, 20.84%); 414 positive shipment-days of 42,863 total. All matched the scripts.
+
+## 6. Decisions and caveats
+
+- **Lead times are inferred.** The raw dates imply 904 to 1,642 days; the adjusted lead time subtracts a per-order-year offset estimated from Same Day orders. Not yet confirmed with Unified Mentor. Conclusions about relative performance depend on it.
+- **Unexplained:** January to February orders behave differently from the rest of the year (about +1 day in 2024, -0.4 to -0.7 in 2025).
+- **Scenarios are sizing aids.** They assume a moved order behaves like current orders in the target mode.
+- **Gross profit excludes shipping cost**; currency assumed USD.
+- **Lead-time delay base:** KPI tables use order lines, mode tables use orders (see `KPI_definitions.md`).
+- Rankings are only moderately stable (split-half Spearman 0.32 fair), so avoid naming "worst routes" without the verdict column.
+
+Signed off by:Aditya_Chaudhari  Date:22/12/2026
+
