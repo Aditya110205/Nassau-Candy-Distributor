@@ -1,0 +1,3 @@
+test,statistic,p_value,reading
+Kruskal-Wallis: order sales by ship mode,4.194101266743983,0.24125312415817043,No evidence that bigger orders pick faster modes
+Kruskal-Wallis: order gross profit by ship mode,3.8465920566310694,0.2785130083172322,No evidence that profit per order differs by mode

@@ -1,0 +1,5 @@
+test,n,value,p_value,reading,ci95_low,ci95_high
+Monthly shipments vs lead time relative to expected (all US),24,0.17652173913043476,0.40930328479150085,positive = busier months are slower,,
+"Busiest quarter of months (6 months) minus other months, in days",9994,0.028201133715360222,0.16560265713662348,positive = busy months slower,-0.011665665060508413,0.06806793249122886
+Factory-month shipments vs lead time relative to expected (months with 20+ shipments),49,0.07827728825710964,0.5929145548398574,positive = busier factory-months are slower,,
+Within-state: busier-than-usual months vs lead time (8 biggest states),192,0.0451763640941848,0.5338023542196578,positive = a state is slower when it is busier,,

@@ -1,0 +1,8 @@
+state,shipments_all_months,fair_excess_days_all_months,verdict_all_months,shipments_without_jan_feb,fair_excess_days_without_jan_feb,verdict_without_jan_feb,same_direction_in_both
+Utah,44,0.3957282665647279,Slower than expected,43,0.42463850542050846,Slower than expected,True
+Oklahoma,56,0.36643921618627834,Slower than expected,51,0.43342061424335393,Slower than expected,True
+Illinois,433,0.10874449558170114,Not distinguishable from expected,400,0.14103723614453686,Detectable but small,True
+New York,942,0.09499057393828765,Detectable but small,899,0.08872238194532953,Detectable but small,True
+Ohio,392,-0.06827405011279779,Not distinguishable from expected,353,-0.1200665754799336,Detectable but small,True
+Colorado,140,-0.1605878271174078,Not distinguishable from expected,136,-0.18279495091184586,Detectable but small,True
+Pennsylvania,487,-0.195490162313779,Detectable but small,468,-0.19128728445111962,Detectable but small,True
