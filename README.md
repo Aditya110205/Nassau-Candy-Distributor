@@ -343,3 +343,6 @@ Independently recomputed from `orders_clean.csv`: 9,994 US lines and 8,389 order
 
 Signed off by:Aditya_Chaudhari  Date:22/12/2026
 
+DAY 6 ADDED BASIC FRONTED!
+
+Signed off by:Aditya_Chaudhari  Date:23/12/2026
