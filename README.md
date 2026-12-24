@@ -346,3 +346,6 @@ Signed off by:Aditya_Chaudhari  Date:22/12/2026
 DAY 6 ADDED BASIC FRONTED!
 
 Signed off by:Aditya_Chaudhari  Date:23/12/2026
+
+DAY 7 Completed Frontend Working.
+Signed off by:Aditya_Chaudhari  Date:24/12/2026
