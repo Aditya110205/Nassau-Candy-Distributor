@@ -349,3 +349,8 @@ Signed off by:Aditya_Chaudhari  Date:23/12/2026
 
 DAY 7 Completed Frontend Working.
 Signed off by:Aditya_Chaudhari  Date:24/12/2026
+
+DAY 8/9 Added AI Summary To Data
+Used Groq Free Tier API KEY 
+Signed off by:Aditya_Chaudhari  Date:26/12/2026
+
