@@ -76,6 +76,9 @@ k[1].metric("Average delivery time", f"{df['lead_time_adj_days'].mean():.1f} day
 k[2].metric(f"Late (over {limit} days)", f"{df['delayed'].mean():.0%}")
 k[3].metric("Sales", f"${df['sales'].sum():,.0f}")
 
+from ai_summary import summary_panel
+summary_panel(df, limit)
+
 with st.expander("ℹ️ How to read these numbers"):
     st.markdown(
         "- **Route** = one factory shipping to one state.\n"
